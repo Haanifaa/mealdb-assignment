@@ -11,16 +11,20 @@
 </head>
 <body>
 
-    <!-- BACKGROUND VIDEO (Requirement: Background video of food) -->
+    <!-- BACKGROUND VIDEO -->
+    <!-- BACKGROUND VIDEO -->
     <div class="video-background">
-        <video autoplay loop muted playsinline>
-            <!-- Free stock video of food preparation -->
-            <source src="https://cdn.coverr.co/videos/coverr-a-table-full-of-delicious-food-1572/1080p.mp4" type="video/mp4">
+        <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop">
+            <!-- Primary food video -->
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-cooking-food-in-a-pan-in-a-kitchen-42972-large.mp4" type="video/mp4">
+            <!-- Backup food video (Pexels) -->
+            <source src="https://videos.pexels.com/video-files/3769033/3769033-hd_1920_1080_25fps.mp4" type="video/mp4">
+            Your browser does not support the video tag.
         </video>
         <div class="video-overlay"></div>
     </div>
 
-    <!-- HEADER / NAVBAR (Matches the inspiration image) -->
+    <!-- HEADER / NAVBAR -->
     <nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
         <div class="container">
             <a class="navbar-brand fw-bold" href="#">MEAL<span class="text-danger">DB</span></a>
@@ -32,12 +36,17 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION (Overlays the video) -->
+    <!-- HERO SECTION -->
     <header class="hero-section text-center d-flex align-items-center">
-        <div class="container hero-content">
-            <h1 class="display-3 fw-bold mb-4 text-white">A good<br><i>MEAL</i></h1>
+        <div class="container hero-content position-relative z-1">
+            <h1 class="display-3 fw-bold mb-3 text-white">A good<br><i>MEAL</i></h1>
             
-            <!-- SEARCH BOX (Pill shaped, floating) -->
+            <!-- NEW PARAGRAPH 1: Hero Subtitle -->
+            <p class="lead text-white mb-5 opacity-75 mx-auto" style="max-width: 700px; text-shadow: 1px 1px 5px rgba(0,0,0,0.8);">
+                Discover thousands of delicious recipes from around the world. Simply type an ingredient or dish name below to get started on your next culinary adventure.
+            </p>
+
+            <!-- SEARCH BOX -->
             <div class="search-pill mx-auto shadow-lg">
                 <div class="row g-0 align-items-center h-100">
                     <div class="col-md-5 px-3 border-end">
@@ -51,14 +60,21 @@
                     </div>
                 </div>
             </div>
-            <p class="text-white mt-3 small opacity-75">Enter the number of results you want to see, then click Search.</p>
         </div>
     </header>
 
-    <!-- MAIN CONTENT (Results appear here) -->
+    <!-- MAIN CONTENT -->
     <main class="container my-5 min-vh-100" id="resultsSection">
         <div id="resultsContainer" class="row g-4 justify-content-center">
-            <!-- Cards will be injected here by JS -->
+            
+            <!-- NEW PARAGRAPH 2: Initial Welcome Message -->
+            <div class="col-12 text-center text-white mt-5" id="welcomeMessage">
+                <h2 class="fw-bold mb-3">Welcome to MealDB Explorer</h2>
+                <p class="lead opacity-75 mx-auto" style="max-width: 600px;">
+                    Hungry? You're in the right place. Enter a meal in the search bar above, tell us how many results you want to see, and click Search to explore recipes, ingredients, and cooking instructions.
+                </p>
+            </div>
+            
         </div>
 
         <!-- SHOW ALL BUTTON -->
@@ -68,6 +84,16 @@
             </button>
         </div>
     </main>
+
+    <!-- NEW PARAGRAPH 3: About Section -->
+    <section class="about-section text-center text-white py-5">
+        <div class="container">
+            <h2 class="fw-bold mb-4">About This Project</h2>
+            <p class="opacity-75 mx-auto" style="max-width: 800px;">
+                This application was built for a MIS455 assignment using HTML, CSS, JavaScript, and the Bootstrap framework. It connects directly to TheMealDB API to fetch real-time data. Whether you are a beginner cook or a seasoned chef, use this tool to find your next great meal.
+            </p>
+        </div>
+    </section>
 
     <!-- FOOTER -->
     <footer class="bg-dark text-white text-center py-4">
