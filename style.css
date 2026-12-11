@@ -207,3 +207,11 @@ footer {
     .search-pill .col-md-5, .search-pill .col-md-3, .search-pill .col-md-4 { margin-bottom: 10px; }
     .search-pill .btn-danger { height: auto; padding: 12px; }
 }
+/* --- ABOUT SECTION (New) --- */
+.about-section {
+    background: rgba(15, 23, 42, 0.8); /* Dark semi-transparent background */
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 10;
+}
