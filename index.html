@@ -3,79 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MIS455 MealDB Search</title>
+    <title>MIS455 MealDB Explorer</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="d-flex flex-column min-vh-100 bg-light">
+<body>
 
-    <!-- 7. HEADER / NAVBAR -->
-    <nav class="navbar navbar-dark bg-dark shadow-sm">
+    <!-- BACKGROUND VIDEO (Requirement: Background video of food) -->
+    <div class="video-background">
+        <video autoplay loop muted playsinline>
+            <!-- Free stock video of food preparation -->
+            <source src="https://cdn.coverr.co/videos/coverr-a-table-full-of-delicious-food-1572/1080p.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- HEADER / NAVBAR (Matches the inspiration image) -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">🍔 MealDB Explorer</a>
-            <span class="navbar-text text-light d-none d-md-block">
-                MIS455 Assignment
-            </span>
+            <a class="navbar-brand fw-bold" href="#">MEAL<span class="text-danger">DB</span></a>
+            <div class="d-flex">
+                <span class="navbar-text d-none d-md-block me-3 text-dark">
+                    MIS455 Assignment
+                </span>
+            </div>
         </div>
     </nav>
 
-    <!-- MAIN CONTENT -->
-    <main class="container my-5 flex-grow-1">
-        
-        <!-- SEARCH SECTION -->
-        <div class="row justify-content-center mb-5">
-            <div class="col-lg-8">
-                <div class="card shadow-sm border-0">
-                    <div class="card-body p-4">
-                        <h4 class="card-title text-center mb-4">Find Your Next Meal</h4>
-                        
-                        <div class="row g-3">
-                            <!-- Meal Text Input -->
-                            <div class="col-md-6">
-                                <label class="form-label fw-bold">Search Meal:</label>
-                                <input type="text" id="searchInput" class="form-control" placeholder="e.g., Chicken, Pasta, Beef">
-                            </div>
-                            
-                            <!-- 4b. Number of Results Input -->
-                            <div class="col-md-3">
-                                <label class="form-label fw-bold">Results to show:</label>
-                                <input type="number" id="limitInput" class="form-control" value="3" min="1">
-                            </div>
-                            
-                            <!-- Search Button -->
-                            <div class="col-md-3 d-flex align-items-end">
-                                <button onclick="searchMeals()" class="btn btn-primary w-100 fw-bold">Search</button>
-                            </div>
-                        </div>
+    <!-- HERO SECTION (Overlays the video) -->
+    <header class="hero-section text-center d-flex align-items-center">
+        <div class="container hero-content">
+            <h1 class="display-3 fw-bold mb-4 text-white">A good<br><i>MEAL</i></h1>
+            
+            <!-- SEARCH BOX (Pill shaped, floating) -->
+            <div class="search-pill mx-auto shadow-lg">
+                <div class="row g-0 align-items-center h-100">
+                    <div class="col-md-5 px-3 border-end">
+                        <input type="text" id="searchInput" class="form-control border-0 shadow-none bg-transparent" placeholder="Search e.g., Chicken, Beef...">
+                    </div>
+                    <div class="col-md-3 px-3 border-end">
+                        <input type="number" id="limitInput" class="form-control border-0 shadow-none bg-transparent text-center" value="3" min="1" title="Results to show">
+                    </div>
+                    <div class="col-md-4 p-2">
+                        <button onclick="searchMeals()" class="btn btn-danger w-100 rounded-pill fw-bold">Search</button>
                     </div>
                 </div>
             </div>
+            <p class="text-white mt-3 small opacity-75">Enter the number of results you want to see, then click Search.</p>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT (Results appear here) -->
+    <main class="container my-5 min-vh-100" id="resultsSection">
+        <div id="resultsContainer" class="row g-4 justify-content-center">
+            <!-- Cards will be injected here by JS -->
         </div>
 
-        <!-- RESULTS DISPLAY AREA -->
-        <div id="resultsContainer" class="row g-4">
-            <!-- Cards will be injected here by JavaScript -->
-        </div>
-
-        <!-- SHOW ALL BUTTON (Hidden by default) -->
-        <div class="text-center mt-4">
-            <button id="showAllBtn" onclick="showAllMeals()" class="btn btn-success btn-lg fw-bold d-none">
+        <!-- SHOW ALL BUTTON -->
+        <div class="text-center mt-5">
+            <button id="showAllBtn" onclick="showAllMeals()" class="btn btn-dark btn-lg rounded-pill px-5 fw-bold d-none">
                 SHOW ALL RESULTS
             </button>
         </div>
-
     </main>
 
-    <!-- 7. FOOTER -->
-    <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white text-center py-4">
         <div class="container">
-            <p class="mb-0">&copy; 2024 MealDB Explorer. Data provided by <a href="https://www.themealdb.com/" target="_blank" class="text-info text-decoration-none">TheMealDB</a>.</p>
+            <p class="mb-0 small">&copy; 2024 MealDB Explorer. Data provided by <a href="https://www.themealdb.com/" target="_blank" class="text-danger text-decoration-none fw-bold">TheMealDB</a>.</p>
         </div>
     </footer>
 
-    <!-- Bootstrap JS (Optional, for certain components) -->
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Custom JS -->
     <script src="script.js"></script>
