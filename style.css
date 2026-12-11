@@ -1,0 +1,152 @@
+/* --- Google Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+/* --- Global Styles & Background Image --- */
+body {
+    font-family: 'Inter', sans-serif;
+    /* This adds a beautiful food background with a dark professional overlay */
+    background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), 
+                url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #f8fafc;
+}
+
+/* --- Navbar (Sleek and transparent) --- */
+.navbar {
+    background: rgba(15, 23, 42, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid #3b82f6;
+}
+.navbar-brand {
+    letter-spacing: 1px;
+    font-size: 1.5rem;
+    color: #fff !important;
+}
+.navbar-text {
+    color: #94a3b8 !important;
+}
+
+/* --- Search Box Container (Glass effect) --- */
+.card {
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+/* Make the search card slightly translucent so the background shows through */
+.row.justify-content-center.mb-5 .card {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.form-control {
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+    border-color: #3b82f6;
+    background: #fff;
+}
+
+/* --- Search Button --- */
+.btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.5);
+}
+
+/* --- Meal Cards (Pops out against dark background) --- */
+.card-img-top {
+    height: 220px;
+    object-fit: cover; 
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Lifts the card up */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3) !important;
+}
+
+.card-title {
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.card-subtitle {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Instruction Text --- */
+.instructions {
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* Shows exactly 4 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.9rem;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.card-footer {
+    background: transparent !important;
+    border-top: none !important;
+}
+
+.card-body {
+    background: #fff;
+}
+
+/* --- Show All Button --- */
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    border-radius: 50px; /* Pill shape */
+    padding: 15px 40px;
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(16, 185, 129, 0.6);
+}
+
+/* --- Text Visibility on Dark Background --- */
+.alert-warning {
+    color: #0f172a;
+    background-color: #fef08a;
+    border: none;
+    border-radius: 15px;
+    font-weight: 600;
+}
+
+/* --- Footer --- */
+footer {
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #1e293b;
+    color: #94a3b8 !important;
+}
